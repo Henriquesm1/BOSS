@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Nomes - Local</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #0f0f12;
+      --card: #1a1a20;
+      --border: #2a2a32;
+      --text: #e8e8ed;
+      --text-muted: #8888a0;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --danger: #ef4444;
+      --success: #22c55e;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem 3rem;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, var(--text) 0%, var(--text-muted) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 120px auto;
+      gap: 1rem;
+      align-items: end;
+    }
+
+    .form-row-extra {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .form-row {
+        grid-template-columns: 1fr 1fr 120px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .form-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 450px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    input::placeholder {
+      color: var(--text-muted);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+
+    select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn {
+      padding: 0.75rem 1.25rem;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid var(--danger);
+      padding: 0.4rem 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.15);
+    }
+
+    .btn-edit {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.4rem 0.75rem;
+      font-size: 0.8rem;
+      margin-right: 0.5rem;
+    }
+
+    .btn-edit:hover {
+      background: rgba(99, 102, 241, 0.15);
+    }
+
+    .btn-salvar-edit {
+      background: var(--success);
+      color: white;
+    }
+
+    .btn-salvar-edit:hover {
+      background: #16a34a;
+    }
+
+    .btn-matei {
+      background: var(--success);
+      color: white;
+    }
+
+    .btn-matei:hover {
+      background: #16a34a;
+    }
+
+    .btn-tick {
+      background: var(--success);
+      color: white;
+      border: none;
+      padding: 0.4rem 0.6rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      margin-right: 0.5rem;
+    }
+
+    .btn-tick:hover {
+      background: #16a34a;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .form-actions .edit-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .cronometro {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .cronometro.respawnou {
+      color: var(--success);
+    }
+
+    tr.row-alerta-respawn {
+      background: rgba(239, 68, 68, 0.2) !important;
+      border-left: 3px solid var(--danger);
+    }
+
+    tr.row-alerta-respawn:hover {
+      background: rgba(239, 68, 68, 0.25) !important;
+    }
+
+    tr.row-respawnou {
+      background: rgba(255, 255, 255, 0.08) !important;
+      border-left: 3px solid var(--success);
+    }
+
+    tr.row-respawnou:hover {
+      background: rgba(255, 255, 255, 0.1) !important;
+    }
+
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 1rem 1.5rem;
+      text-align: left;
+    }
+
+    th {
+      background: rgba(99, 102, 241, 0.1);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tr {
+      border-bottom: 1px solid var(--border);
+    }
+
+    tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 2rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state p {
+      margin-bottom: 0.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--border);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      margin-left: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Registro de Boss</h1>
+    <p class="subtitle">Hora que matou, tempo de respawn e próximo respawn. Dados salvos no navegador (localStorage).</p>
+
+    <div class="form-card">
+      <form id="form-nome">
+        <div class="form-row">
+          <div>
+            <label for="nome">Nome do boss</label>
+            <input type="text" id="nome" placeholder="Ex: Orc Warlord" required>
+          </div>
+          <div>
+            <label for="mapa">Mapa</label>
+            <select id="mapa">
+              <option value="">Selecione...</option>
+              <option value="Icy">Icy</option>
+              <option value="Gobi">Gobi</option>
+              <option value="Dark">Dark</option>
+              <option value="elvin">elvin</option>
+              <option value="islandi">islandi</option>
+            </select>
+          </div>
+          <div>
+            <label for="minutosRespawn">Min. respawn</label>
+            <input type="number" id="minutosRespawn" placeholder="Ex: 15, 60..." min="1" required>
+          </div>
+          <div class="form-actions">
+            <button type="submit" id="btn-submit" class="btn btn-primary">Adicionar</button>
+            <button type="button" id="btn-cancelar-edit" class="btn btn-edit" style="display: none;">Cancelar</button>
+            <span id="edit-hint" class="edit-hint" style="display: none;">Editando registro</span>
+          </div>
+        </div>
+        <div class="form-row-extra">
+          <span class="edit-hint">Clique no ✓ na linha para registrar "matei agora" (hora do clique).</span>
+        </div>
+      </form>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nome</th>
+            <th>Mapa</th>
+            <th>Hora que matou</th>
+            <th>Min. respawn</th>
+            <th>Próximo respawn</th>
+            <th>Cronômetro</th>
+            <th>Matei</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="tbody">
+          <!-- Linhas geradas pelo JavaScript -->
+        </tbody>
+      </table>
+      <div id="empty-state" class="empty-state" style="display: none;">
+        <p>Nenhum boss cadastrado ainda.</p>
+        <p>Preencha o formulário e clique em Adicionar.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'regeciva_nomes';
+    const form = document.getElementById('form-nome');
+    const tbody = document.getElementById('tbody');
+    const emptyState = document.getElementById('empty-state');
+    const btnSubmit = document.getElementById('btn-submit');
+    const btnCancelarEdit = document.getElementById('btn-cancelar-edit');
+    const editHint = document.getElementById('edit-hint');
+    let editandoId = null;
+    const ALERTA_2MIN_MS = 2 * 60 * 1000;
+    const idsAlerta2minJaFeito = new Set();
+
+    function getDados() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    }
+
+    function setDados(lista) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+    }
+
+    function calcularProximoRespawn(horaMatou, minutosRespawn) {
+      const [h, m] = horaMatou.split(':').map(Number);
+      const totalMin = h * 60 + m + Number(minutosRespawn);
+      const nextH = Math.floor(totalMin / 60) % 24;
+      const nextM = totalMin % 60;
+      const texto = `${String(nextH).padStart(2, '0')}:${String(nextM).padStart(2, '0')}`;
+      const diaSeguinte = totalMin >= 24 * 60;
+      return diaSeguinte ? texto + ' (dia seg.)' : texto;
+    }
+
+    function getProximoRespawnTime(item) {
+      if (!item.horaMatou || item.minutosRespawn == null) return null;
+      const proximo = item.proximoRespawn ? item.proximoRespawn.replace(/\s*\(dia seg\.\)\s*$/, '').trim() : null;
+      if (!proximo) return null;
+      const [nextH, nextM] = proximo.split(':').map(Number);
+      const now = new Date();
+      let next = new Date(now.getFullYear(), now.getMonth(), now.getDate(), nextH, nextM, 0);
+      if (next <= now) next.setDate(next.getDate() + 1);
+      return next;
+    }
+
+    function formatarRestante(ms) {
+      if (ms <= 0) return { texto: 'RESPAWNOU!', respawnou: true };
+      const totalSec = Math.floor(ms / 1000);
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      if (h > 0) return { texto: `${h}h ${m}min`, respawnou: false };
+      if (m > 0) return { texto: `${m}min ${s}s`, respawnou: false };
+      return { texto: `${s}s`, respawnou: false };
+    }
+
+    function estaEmAlerta(item) {
+      const next = getProximoRespawnTime(item);
+      if (!next) return false;
+      const restante = next - new Date();
+      return restante > 0 && restante <= ALERTA_2MIN_MS;
+    }
+
+    function ordenarAlertaNoTopo(dados) {
+      return [...dados].sort((a, b) => {
+        const alertaA = estaEmAlerta(a);
+        const alertaB = estaEmAlerta(b);
+        if (alertaA && !alertaB) return -1;
+        if (!alertaA && alertaB) return 1;
+        return 0;
+      });
+    }
+
+    function atualizarCronometros(dadosOrdenados) {
+      const dados = dadosOrdenados || getDados();
+      const cells = tbody.querySelectorAll('.cronometro');
+      const now = new Date();
+      dados.forEach((item, i) => {
+        const el = cells[i];
+        if (!el) return;
+        const row = el.closest('tr');
+        const next = getProximoRespawnTime(item);
+        if (!next) {
+          el.textContent = '—';
+          el.classList.remove('respawnou');
+          if (row) { row.classList.remove('row-alerta-respawn'); row.classList.remove('row-respawnou'); }
+          return;
+        }
+        const restante = next - now;
+        const { texto, respawnou } = formatarRestante(restante);
+        el.textContent = texto;
+        el.classList.toggle('respawnou', respawnou);
+
+        const falta2minOuMenos = restante > 0 && restante <= ALERTA_2MIN_MS;
+        if (row) {
+          row.classList.toggle('row-alerta-respawn', falta2minOuMenos);
+          row.classList.toggle('row-respawnou', respawnou);
+        }
+
+        if (falta2minOuMenos && !idsAlerta2minJaFeito.has(item.id)) {
+          idsAlerta2minJaFeito.add(item.id);
+          alert('⚠️ Atenção! O boss "' + (item.nome || '') + '" respawna em 2 minutos ou menos!');
+        }
+        if (respawnou) idsAlerta2minJaFeito.delete(item.id);
+      });
+    }
+
+    function renderTabela() {
+      const dados = getDados();
+      tbody.innerHTML = '';
+
+      if (dados.length === 0) {
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      emptyState.style.display = 'none';
+
+      const ordenados = ordenarAlertaNoTopo(dados);
+      ordenados.forEach((item, index) => {
+        const nome = item.nome != null ? item.nome : '—';
+        const mapa = item.mapa != null && item.mapa !== '' ? item.mapa : '—';
+        const horaMatou = item.horaMatou != null ? item.horaMatou : '—';
+        const minutosRespawn = item.minutosRespawn != null ? item.minutosRespawn + ' min' : '—';
+        const proximoRespawn = item.proximoRespawn != null ? item.proximoRespawn : '—';
+        const tr = document.createElement('tr');
+        tr.dataset.id = item.id;
+        tr.innerHTML = `
+          <td>${index + 1}</td>
+          <td>${escapeHtml(nome)}</td>
+          <td>${escapeHtml(mapa)}</td>
+          <td>${escapeHtml(horaMatou)}</td>
+          <td>${minutosRespawn}</td>
+          <td>${escapeHtml(proximoRespawn)}</td>
+          <td class="cronometro">—</td>
+          <td>
+            <button type="button" class="btn btn-tick" data-id="${item.id}" title="Matei o boss agora (registra hora do clique)">✓</button>
+          </td>
+          <td>
+            <button type="button" class="btn btn-edit" data-id="${item.id}">Editar</button>
+            <button type="button" class="btn btn-danger" data-id="${item.id}">Excluir</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll('.btn-tick').forEach(btn => {
+        btn.addEventListener('click', () => mateiAgora(btn.dataset.id));
+      });
+      tbody.querySelectorAll('.btn-edit').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = getDados().find(d => d.id === btn.dataset.id);
+          if (item) entrarModoEdicao(item);
+        });
+      });
+      tbody.querySelectorAll('.btn-danger').forEach(btn => {
+        btn.addEventListener('click', () => remover(btn.dataset.id));
+      });
+
+      atualizarCronometros(ordenados);
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function gerarId() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2);
+    }
+
+    function adicionar(nome, mapa, horaMatou, minutosRespawn) {
+      const proximoRespawn = calcularProximoRespawn(horaMatou, minutosRespawn);
+      const dados = getDados();
+      dados.push({
+        id: gerarId(),
+        nome: nome.trim(),
+        mapa: (mapa || '').trim(),
+        horaMatou: horaMatou,
+        minutosRespawn: Number(minutosRespawn),
+        proximoRespawn: proximoRespawn
+      });
+      setDados(dados);
+      renderTabela();
+    }
+
+    function remover(id) {
+      const dados = getDados().filter(item => item.id !== id);
+      setDados(dados);
+      if (editandoId === id) cancelarEdicao();
+      renderTabela();
+    }
+
+    function mateiAgora(id) {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const horaMatou = h + ':' + m;
+      const dados = getDados().map(item => {
+        if (item.id !== id) return item;
+        const minutosRespawn = item.minutosRespawn != null ? item.minutosRespawn : 60;
+        const proximoRespawn = calcularProximoRespawn(horaMatou, minutosRespawn);
+        return {
+          ...item,
+          horaMatou: horaMatou,
+          proximoRespawn: proximoRespawn
+        };
+      });
+      setDados(dados);
+      idsAlerta2minJaFeito.delete(id);
+
+      // Atualiza a linha na tela: hora que matou, próximo respawn e cronômetro
+      const row = tbody.querySelector(`tr[data-id="${id}"]`);
+      if (row) {
+        const cells = row.querySelectorAll('td');
+        if (cells[3]) cells[3].textContent = horaMatou;
+        if (cells[5]) cells[5].textContent = dados.find(d => d.id === id).proximoRespawn;
+      }
+      atualizarCronometros();
+    }
+
+    function entrarModoEdicao(item) {
+      editandoId = item.id;
+      document.getElementById('nome').value = item.nome || '';
+      document.getElementById('mapa').value = item.mapa || '';
+      document.getElementById('minutosRespawn').value = item.minutosRespawn != null ? item.minutosRespawn : '';
+      btnSubmit.textContent = 'Salvar';
+      btnSubmit.classList.remove('btn-primary');
+      btnSubmit.classList.add('btn-salvar-edit');
+      btnCancelarEdit.style.display = 'inline-block';
+      editHint.style.display = 'inline';
+      document.getElementById('nome').focus();
+    }
+
+    function cancelarEdicao() {
+      editandoId = null;
+      form.reset();
+      btnSubmit.textContent = 'Adicionar';
+      btnSubmit.classList.add('btn-primary');
+      btnSubmit.classList.remove('btn-salvar-edit');
+      btnCancelarEdit.style.display = 'none';
+      editHint.style.display = 'none';
+      document.getElementById('nome').focus();
+    }
+
+    function atualizar(id, nome, mapa, horaMatou, minutosRespawn) {
+      const proximoRespawn = calcularProximoRespawn(horaMatou, minutosRespawn);
+      const dados = getDados().map(item => {
+        if (item.id !== id) return item;
+        return {
+          ...item,
+          nome: nome.trim(),
+          mapa: (mapa || '').trim(),
+          horaMatou: horaMatou,
+          minutosRespawn: Number(minutosRespawn),
+          proximoRespawn: proximoRespawn
+        };
+      });
+      setDados(dados);
+      cancelarEdicao();
+      renderTabela();
+    }
+
+    function getHoraAtual() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      return h + ':' + m;
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nome = document.getElementById('nome').value;
+      const mapa = document.getElementById('mapa').value;
+      const minutosRespawn = document.getElementById('minutosRespawn').value;
+      if (editandoId) {
+        const item = getDados().find(x => x.id === editandoId);
+        const horaMatou = item && item.horaMatou ? item.horaMatou : getHoraAtual();
+        atualizar(editandoId, nome, mapa, horaMatou, minutosRespawn);
+      } else {
+        adicionar(nome, mapa, getHoraAtual(), minutosRespawn);
+        form.reset();
+        document.getElementById('nome').focus();
+      }
+    });
+
+    btnCancelarEdit.addEventListener('click', cancelarEdicao);
+
+    // Carrega os dados salvos
+    renderTabela();
+
+    // Atualiza cronômetros e reordena a cada segundo (linhas em alerta sobem)
+    setInterval(renderTabela, 1000);
+  </script>
+</body>
+</html>
